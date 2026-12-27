@@ -26,5 +26,5 @@ Chạy ngày 28/12/2026 trên Packet Tracer 9.0.0. Log gốc: [verification-log.
 Ngoài bảng trên:
 
 - 26/26 bài ping cho kết quả đúng kỳ vọng, gồm 3 bài phải bị chặn.
-- SSH từ Internet vào HQ-R1 bị đóng kết nối, không hiện lời hỏi mật khẩu. Log ghi `APP FAIL` cho bài này vì script chờ chuỗi `timed out`, còn Packet Tracer trả về `closed by foreign host`.
+- SSH từ Internet vào HQ-R1 bị đóng kết nối, không hiện lời hỏi mật khẩu. Log ghi `APP FAIL` cho bài này vì ban đầu dự đoán thông báo là `timed out`, còn Packet Tracer trả về `closed by foreign host`.
 - Đã đóng rồi mở lại file `.pkt`: EtherChannel tự lên, HCM-PC1 ping được SRV1 và `8.8.8.8`.

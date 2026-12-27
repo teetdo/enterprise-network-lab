@@ -78,16 +78,9 @@ WAN dùng `10.255.0.0/30` trở đi, loopback `10.255.255.x/32`. Địa chỉ In
 
 Mở [packet-tracer/enterprise-network-lab.pkt](packet-tracer/enterprise-network-lab.pkt) bằng Packet Tracer 9.0 và chờ khoảng 1 phút cho mạng hội tụ. Tài khoản lab: `admin` / `Lab-Only-123`.
 
-Muốn tự dựng lại từ đầu (bằng tay hoặc bằng script) thì xem [docs/build-guide.md](docs/build-guide.md).
+Muốn tự dựng lại từ đầu thì xem [docs/build-guide.md](docs/build-guide.md).
 
-Muốn đổi thiết kế thì sửa `tools/generate.py`, rồi chạy (Python 3.9+, không cần cài thêm gì):
-
-```
-python tools/generate.py
-python tools/validate.py
-```
-
-`validate.py` đọc trực tiếp file `.cfg` để tìm IP trùng, hai đầu cáp lệch subnet/trunk/OSPF area, HSRP lệch STP root, DHCP cấp trùng và VPN không đối xứng. GitHub Actions chạy lại các bước này ở mỗi lần push.
+Các lỗi gặp khi dựng lab và cách xử lý: [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Giới hạn đã biết
 

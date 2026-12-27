@@ -6,6 +6,8 @@
 """
 import csv
 import io
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -133,7 +135,8 @@ def outside_acl(own_ip):
 
 
 def nat(outside):
-    return ["ip access-list standard NAT-INSIDE", " permit 10.0.0.0 0.255.255.255", "!",
+    return ["ip access-list extended NAT-INSIDE", " remark Khong dich dia chi khi di giua cac site",
+            " deny ip 10.0.0.0 0.255.255.255 10.0.0.0 0.255.255.255", " permit ip 10.0.0.0 0.255.255.255 any", "!",
             f"ip nat inside source list NAT-INSIDE interface {outside} overload"]
 
 
@@ -174,9 +177,12 @@ def trunk(site, l3=False):
 OSPF_MD5 = ["ip ospf authentication message-digest", f"ip ospf message-digest-key 1 md5 {LAB_OSPF_KEY}"]
 
 
-def ospf(rid, nets, active, extra=()):
-    return ["router ospf 1", f" router-id {rid}", " log-adjacency-changes", " auto-cost reference-bandwidth 1000",
-            " passive-interface default"] + [f" no passive-interface {a}" for a in active] + \
+def ospf(rid, nets, active, extra=(), passive=()):
+    """active: bật OSPF trên các cổng này, còn lại passive. Packet Tracer không nhận
+    'no passive-interface Tunnel0', nên router có tunnel liệt kê ngược lại bằng passive."""
+    mode = [f" passive-interface {p}" for p in passive] or \
+        [" passive-interface default"] + [f" no passive-interface {a}" for a in active]
+    return ["router ospf 1", f" router-id {rid}", " log-adjacency-changes", " auto-cost reference-bandwidth 1000"] + mode + \
            [f" network {n} {w} area {a}" for n, w, a in nets] + [f" {e}" for e in extra] + ["!"]
 
 
@@ -207,20 +213,21 @@ def hq_router(k):
     c += iface("Serial0/0/0", "10.255.0.1" if r1 else "10.255.0.5", desc="Leased line toi HCM-R1", extra=ser + OSPF_MD5)
     if r1:
         c += iface("Serial0/0/1", "10.255.0.9", desc="Leased line toi DN-R1", extra=ser + OSPF_MD5)
-        c += iface("Tunnel0", "10.255.0.21", desc="GRE over IPsec toi CT-R1",
-                   extra=["ip mtu 1400", "tunnel source GigabitEthernet0/2", "tunnel destination 198.51.100.2"])
+        c += iface("Tunnel0", "10.255.0.21",  # GRE over IPsec toi CT-R1
+                   extra=["tunnel source GigabitEthernet0/2", "tunnel destination 198.51.100.2"])
         nets = [("10.1.255.0", "0.0.0.7", 0), ("10.255.0.0", "0.0.0.3", 0), ("10.255.0.8", "0.0.0.3", 0),
                 ("10.255.255.1", "0.0.0.0", 0), ("10.255.0.20", "0.0.0.3", 30)]
-        c += ospf("10.255.255.1", nets, ["GigabitEthernet0/0", "GigabitEthernet0/1", "Serial0/0/0", "Serial0/0/1", "Tunnel0"],
-                  ["area 30 range 10.5.0.0 255.255.0.0", "default-information originate metric 10"])
+        c += ospf("10.255.255.1", nets, [], ["area 30 range 10.5.0.0 255.255.0.0", "default-information originate"],
+                  passive=["Loopback0"])
     else:
         c += iface("Serial0/0/1", "10.255.0.17", desc="Leased line toi HP-R1 (EIGRP)", extra=ser)
         nets = [("10.1.255.8", "0.0.0.7", 0), ("10.255.0.4", "0.0.0.3", 0), ("10.255.255.2", "0.0.0.0", 0)]
         c += ospf("10.255.255.2", nets, ["GigabitEthernet0/0", "GigabitEthernet0/1", "Serial0/0/0"],
-                  ["redistribute eigrp 100 metric 100 subnets", "default-information originate metric 50"])
+                  ["redistribute eigrp 100 metric 100 subnets", "default-information originate"])
         c += ["router eigrp 100", " eigrp router-id 10.255.255.2", " no auto-summary", " network 10.255.0.16 0.0.0.3",
               " redistribute ospf 1 metric 2000 2000 255 1 1500", " redistribute static metric 2000 2000 255 1 1500", "!"]
-    c += [f"ip route 0.0.0.0 0.0.0.0 {isp}"] + nat("GigabitEthernet0/2")
+    # HQ-R2 chỉ ra Internet khi mất default route học từ HQ-R1 (floating static, AD 200 > OSPF 110)
+    c += [f"ip route 0.0.0.0 0.0.0.0 {isp}" + ("" if r1 else " 200")] + nat("GigabitEthernet0/2")
     if r1:
         c += [f"ip nat inside source static tcp {SRV} {p} {out_ip} {p}" for p in (80, 443)]
     return c + ["!"] + mgmt()
@@ -311,10 +318,10 @@ def ct_r1():
     c += dhcp("CT", [(1, 20)]) + loopback("10.255.255.6") + subifs("CT")
     c += iface("Serial0/0/0", "198.51.100.2", desc="Internet qua ISP",
                extra=["ip nat outside", "ip access-group OUTSIDE-IN in", "crypto map CMAP"])
-    c += iface("Tunnel0", "10.255.0.22", desc="GRE over IPsec toi HQ-R1",
-               extra=["ip mtu 1400", "tunnel source Serial0/0/0", "tunnel destination 203.0.113.2"])
+    c += iface("Tunnel0", "10.255.0.22",  # GRE over IPsec toi HQ-R1
+               extra=["tunnel source Serial0/0/0", "tunnel destination 203.0.113.2"])
     c += ospf("10.255.255.6", [("10.255.0.20", "0.0.0.3", 30), ("10.255.255.6", "0.0.0.0", 30), ("10.5.0.0", "0.0.255.255", 30)],
-              ["Tunnel0"])
+              [], passive=["Loopback0"] + [f"GigabitEthernet0/0.{v}" for v in SITE_VLANS["CT"]])
     return c + ["ip route 0.0.0.0 0.0.0.0 198.51.100.1"] + nat("Serial0/0/0") + ["!"] + mgmt()
 
 
@@ -328,23 +335,29 @@ def isp():
 def access(name):
     site, host, ports, ups, pos = ACCESS[name]
     n, vl = SITES[site], ",".join(map(str, SITE_VLANS[site]))
+    # Packet Tracer không cho 'ip dhcp snooping trust' trên Port-channel, nên switch nhận DHCP
+    # qua EtherChannel sẽ chặn cả DHCP hợp lệ: chỉ bật snooping ở switch có uplink đơn.
+    snoop = name not in ("HCM-ASW1", "HCM-ASW2", "DN-SW2")
+    trust = [" ip dhcp snooping trust"] if snoop else []
     c = base(name) + vlan_db(site) + ["spanning-tree mode rapid-pvst"]
     if name in ("DN-SW1", "HP-SW1", "CT-SW1"):
         c.append(f"spanning-tree vlan {vl} root primary")
-    c += ["ip dhcp snooping", f"ip dhcp snooping vlan {vl}", "no ip dhcp snooping information option", "!"]
+    if snoop:
+        c += ["ip dhcp snooping", f"ip dhcp snooping vlan {vl}", "no ip dhcp snooping information option"]
+    c.append("!")
     for u in ups:
-        c += [f"interface {u}", " description Uplink trunk"] + trunk(site) + [" ip dhcp snooping trust", " no shutdown", "!"]
+        c += [f"interface {u}", " description Uplink trunk"] + trunk(site) + trust + [" no shutdown", "!"]
     for po, a, b, mode in pos:
         c += [f"interface range FastEthernet0/{a} - {b}", " description EtherChannel"] + trunk(site) + \
-             [" ip dhcp snooping trust", f" channel-group {po} mode {mode}", "!", f"interface Port-channel{po}"] + \
-             trunk(site) + [" ip dhcp snooping trust", "!"]
+             trust + [f" channel-group {po} mode {mode}", "!", f"interface Port-channel{po}"] + \
+             trunk(site) + ["!"]
     for v, (a, b) in ports.items():
         voice = site == "HQ" and v in (50, 60)
         c += [f"interface range FastEthernet0/{a} - {b}", f" description {VLANS[v]}", " switchport mode access",
               f" switchport access vlan {v}"] + ([" switchport voice vlan 80"] if voice else []) + \
              [" switchport port-security", f" switchport port-security maximum {1 if v == 90 else 3 if voice else 2}",
               " switchport port-security mac-address sticky", " switchport port-security violation restrict",
-              " ip dhcp snooping limit rate 15", " spanning-tree portfast", " spanning-tree bpduguard enable", "!"]
+              *([" ip dhcp snooping limit rate 15"] if snoop else []), " spanning-tree portfast", " spanning-tree bpduguard enable", "!"]
     first = max(b for _, b in ports.values()) + 1
     last = 22 if pos else 24
     c += [f"interface range FastEthernet0/{first} - {last}", f" switchport access vlan {PARKING}",
@@ -371,8 +384,85 @@ def to_csv(header, rows):
     return buf.getvalue()
 
 
+# Vị trí trên canvas và bài thử cho script dựng lab
+POS = {"INET-SRV": (900, 40), "ISP": (750, 40), "HQ-R1": (600, 160), "HQ-R2": (900, 160),
+       "HQ-DSW1": (600, 280), "HQ-DSW2": (900, 280), "HQ-ASW1": (520, 400), "HQ-ASW2": (750, 400), "HQ-SSW1": (980, 400),
+       "HCM-R1": (300, 160), "HCM-DSW1": (300, 280), "HCM-ASW1": (220, 400), "HCM-ASW2": (380, 400),
+       "DN-R1": (100, 160), "DN-SW1": (60, 280), "DN-SW2": (60, 400), "HP-R1": (1150, 160), "HP-SW1": (1150, 280),
+       "CT-R1": (1350, 160), "CT-SW1": (1350, 280)}
+TESTS = [("PC-HR", "SRV1", True), ("PC-HR", "HCM-PC1", True), ("PC-HR", "DN-PC1", True), ("PC-HR", "HP-PC1", True),
+         ("PC-HR", "CT-PC1", True), ("PC-SALES", "8.8.8.8", True), ("PC-SALES", "PC-FIN", False), ("PC-IT", "PC-FIN", True),
+         ("DN-PC1", "PC-FIN", True), ("PC-FIN", "SRV1", True), ("PC-GUEST", "SRV1", False), ("PC-GUEST", "8.8.8.8", True),
+         ("HCM-PC2", "8.8.8.8", True), ("HP-PC1", "8.8.8.8", True), ("HP-PC1", "HCM-PC2", True),
+         ("CT-PC1", "8.8.8.8", True), ("CT-GUEST", "8.8.8.8", True), ("CT-GUEST", "SRV1", False),
+         ("DN-PC2", "8.8.8.8", True), ("HCM-PC1", "CT-PC1", True)]
+# máy, lệnh, chuỗi phải có trong kết quả
+APP_TESTS = [("PC-IT", "ssh -l admin 10.255.255.1", "Password"), ("PC-SALES", "ssh -l admin 10.255.255.1", "refused"),
+             ("INET-SRV", "telnet 203.0.113.2 80", "Open"), ("INET-SRV", "ssh -l admin 203.0.113.2", "closed by foreign host")]
+# tên bài, thiết bị bị tắt, các lệnh ping sau đó (chạy sau khi đã lưu .pkt)
+FAILOVER = [("HQ-DSW1 down", "HQ-DSW1", [("PC-HR", "8.8.8.8", True), ("PC-FIN", "SRV1", True), ("HCM-PC1", "SRV1", True)]),
+            ("HQ-DSW1 and HQ-R1 down", "HQ-R1", [("PC-HR", "8.8.8.8", True), ("HCM-PC1", "SRV1", True), ("DN-PC1", "SRV1", True)])]
+L3_CHANNELS = [("HQ-DSW1", 1, "active", [23, 24]), ("HQ-DSW2", 1, "active", [23, 24]),
+               ("HCM-DSW1", 1, "desirable", [21, 22]), ("HCM-DSW1", 2, "desirable", [19, 20])]
+SHOWS = [("HQ-DSW1", c) for c in ("show vlan brief", "show interfaces trunk", "show etherchannel summary", "show standby brief",
+                                  "show spanning-tree vlan 10", "show ip route")] + \
+        [("HQ-DSW2", "show standby brief"), ("HQ-DSW2", "show spanning-tree vlan 50"), ("HCM-DSW1", "show etherchannel summary"),
+         ("DN-SW1", "show etherchannel summary"), ("HQ-ASW1", "show port-security")] + \
+        [("HQ-R1", c) for c in ("show ip ospf neighbor", "show ip route", "show ip nat translations", "show crypto isakmp sa",
+                                "show crypto ipsec sa")] + \
+        [("HQ-R2", "show ip eigrp neighbors"), ("HQ-R2", "show ip route"), ("HP-R1", "show ip route"),
+         ("HCM-R1", "show ip ospf neighbor"), ("HCM-R1", "show ip route"), ("CT-R1", "show ip route"), ("CT-R1", "show crypto ipsec sa")]
+
+
+def split_ranges(lines):
+    """API của Packet Tracer từ chối 'interface range' trên 3560: tách thành từng cổng."""
+    out, i = [], 0
+    while i < len(lines):
+        m = re.fullmatch(r"interface range (\D+\d+/)(\d+) - (\d+)", lines[i])
+        i += 1
+        if not m:
+            out.append(lines[i - 1])
+            continue
+        body = []
+        while i < len(lines) and lines[i].startswith(" "):
+            body.append(lines[i])
+            i += 1
+        for port in range(int(m[2]), int(m[3]) + 1):
+            out += [f"interface {m[1]}{port}"] + body
+    return out
+
+
+def lab_script(configs):
+    """Nhúng dữ liệu lab vào mẫu JavaScript cho Script Module của Packet Tracer."""
+    devs = [{"name": n, "type": 0 if "R1" in n or "R2" in n or n == "ISP" else 16 if "DSW" in n else 1} for n in configs]
+    for d in devs:
+        d["model"] = {0: "2911", 16: "3560-24PS", 1: "2960-24TT"}[d["type"]]
+        d["hwic"] = d["type"] == 0
+    count = {}
+    pos = dict(POS)
+    for h, sw, *_ in HOSTS:
+        if h not in pos:
+            k = count[sw] = count.get(sw, -1) + 1
+            pos[h] = (pos[sw][0] - 60 + 55 * k, pos[sw][1] + 110 + 45 * (k % 2))
+        srv = "SRV" in h
+        devs.append({"name": h, "type": 9 if srv else 8, "model": "Server-PT" if srv else "PC-PT", "hwic": False})
+    for d in devs:
+        d["x"], d["y"] = pos[d["name"]][0] + 80, pos[d["name"]][1]
+    l3 = lambda n: "DSW" in n or n in ACCESS
+    links = [[a, pa, b, pb, 8106 if c == "serial" else 8101 if l3(a) == l3(b) else 8100] for a, pa, b, pb, c, _ in LINKS]
+    links += [[sw, port, h, "FastEthernet0", 8101 if sw == "ISP" else 8100] for h, sw, port, _, _ in HOSTS]
+    hosts = [{"name": h, "ip": ip, "gw": ip.rsplit(".", 1)[0] + ".1"} for h, _, _, _, ip in HOSTS]
+    data = {"license": ["HQ-R1", "CT-R1"], "devices": devs, "links": links, "hosts": hosts, "tests": TESTS, "shows": SHOWS,
+            "appTests": APP_TESTS, "failover": FAILOVER, "l3Channels": L3_CHANNELS,
+            "configs": {n: [x for x in (split_ranges(c) if "DSW" in n else c) if x != "!"] for n, c in configs.items()}}
+    template = (ROOT / "tools/build_lab.template.js").read_text(encoding="utf-8")
+    return template.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+
+
 def files():
-    f = {f"configs/{n}.cfg": "\n".join(c + ["end", ""]) for n, c in devices().items()}
+    cfg = devices()
+    f = {f"configs/{n}.cfg": "\n".join(c + ["end", ""]) for n, c in cfg.items()}
+    f["packet-tracer/build_lab.js"] = lab_script(cfg)
     f["docs/cabling.csv"] = to_csv(["device_a", "port_a", "device_b", "port_b", "cable", "note"], LINKS)
     f["docs/hosts.csv"] = to_csv(["host", "device", "port", "vlan", "ip"], HOSTS)
     return f

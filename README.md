@@ -2,7 +2,9 @@
 
 Lab mạng cho một công ty có trụ sở Hà Nội và 4 chi nhánh: 7 router (gồm 1 router giả lập ISP), 3 switch Layer 3, 9 switch Layer 2 và 10 VLAN.
 
-> **Trạng thái:** cấu hình đã qua kiểm tra tĩnh (`tools/validate.py`). Lab **chưa** được chạy nghiệm thu trong Packet Tracer; kết quả sẽ được ghi vào [docs/test-plan.md](docs/test-plan.md).
+> **Trạng thái:** đã chạy trên Packet Tracer 9.0.0. Đạt 26/26 bài ping, gồm 6 bài khi tắt HQ-DSW1 rồi tắt thêm HQ-R1. Chi tiết ở [docs/test-plan.md](docs/test-plan.md), log gốc ở [docs/verification-log.txt](docs/verification-log.txt).
+
+![Topology trong Packet Tracer](docs/topology.png)
 
 ## Sơ đồ
 
@@ -47,7 +49,7 @@ flowchart TB
 | HSRP v2 | Chia tải VLAN giữa 2 DSW, có track uplink | Mất một DSW người dùng vẫn có gateway |
 | OSPF đa vùng | Area 0, 10, 20, 30; summary tại ABR; xác thực MD5 trên WAN | Giảm bảng định tuyến, chặn neighbor lạ |
 | EIGRP | Hải Phòng, redistribute hai chiều tại một điểm duy nhất (HQ-R2) | Mô phỏng công ty mới sáp nhập; một điểm nên không lặp route |
-| NAT/PAT | PAT tại HQ và CT; static PAT 80/443 cho web server | Cần Thơ ra Internet trực tiếp |
+| NAT/PAT | PAT tại HQ và CT; static PAT 80/443 cho web server; HQ-R2 dự phòng bằng floating static route (AD 200) | Cần Thơ ra Internet trực tiếp; HQ còn Internet khi mất HQ-R1 |
 | VPN | GRE over IPsec, AES-256, HQ-R1 với CT-R1 | IPsec thuần không chở multicast OSPF, nên cần GRE |
 | ACL | Cách ly Guest, bảo vệ Finance, chống giả mạo IP, giới hạn SSH | Đặc quyền tối thiểu |
 | Bảo mật L2 | Port Security sticky, DHCP Snooping, native VLAN 999, tắt DTP và port thừa | Giảm rủi ro VLAN hopping, DHCP giả |
@@ -74,9 +76,9 @@ WAN dùng `10.255.0.0/30` trở đi, loopback `10.255.255.x/32`. Địa chỉ In
 
 ## Dùng lab
 
-1. Dựng thiết bị và đi dây theo [docs/build-guide.md](docs/build-guide.md).
-2. Dán cấu hình trong [configs/](configs/) vào từng thiết bị.
-3. Nghiệm thu theo [docs/test-plan.md](docs/test-plan.md).
+Mở [packet-tracer/enterprise-network-lab.pkt](packet-tracer/enterprise-network-lab.pkt) bằng Packet Tracer 9.0 và chờ khoảng 1 phút cho mạng hội tụ. Tài khoản lab: `admin` / `Lab-Only-123`.
+
+Muốn tự dựng lại từ đầu (bằng tay hoặc bằng script) thì xem [docs/build-guide.md](docs/build-guide.md).
 
 Muốn đổi thiết kế thì sửa `tools/generate.py`, rồi chạy (Python 3.9+, không cần cài thêm gì):
 
@@ -91,5 +93,7 @@ python tools/validate.py
 
 - VPN chỉ kết thúc ở HQ-R1. Nếu HQ-R1 hỏng, Cần Thơ mất kết nối về HQ nhưng vẫn ra được Internet.
 - Hải Phòng chỉ có một đường WAN.
+- DHCP Snooping tắt trên HCM-ASW1, HCM-ASW2 và DN-SW2: Packet Tracer không cho đặt `ip dhcp snooping trust` trên Port-channel, nên bật lên sẽ chặn cả DHCP hợp lệ.
+- Tunnel không đặt được `ip mtu` trong Packet Tracer. Trên thiết bị thật nên đặt `ip mtu 1400` để tránh phân mảnh.
 - IKEv1, SHA-1 và DH group 5 được chọn để tương thích với Packet Tracer. Hệ thống thật nên dùng IKEv2, SHA-256 và DH group 14 trở lên.
 - Mật khẩu trong repo là giá trị lab công khai, không dùng cho thiết bị thật.

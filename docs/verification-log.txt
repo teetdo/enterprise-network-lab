@@ -1,0 +1,1327 @@
+== devices
+hwic ISP true
+hwic HQ-R1 true
+hwic HQ-R2 true
+hwic HCM-R1 true
+hwic DN-R1 true
+hwic HP-R1 true
+hwic CT-R1 true
+== links
+== console HQ-R1
+== console CT-R1
+== license: no
+== license: 
+== license: enable
+== license: configure terminal
+== license: license boot module c2900 technology-package securityk9
+== license: yes
+== license: end
+== license: write memory
+== reload for license
+CONSOLE HQ-R1
+no
+
+
+Press RETURN to get started!
+
+
+
+Router>enable
+Router#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#license boot module c2900 technology-package securityk9
+PLEASE  READ THE  FOLLOWING TERMS  CAREFULLY. INSTALLING THE LICENSE OR
+LICENSE  KEY  PROVIDED FOR  ANY CISCO  PRODUCT  FEATURE  OR  USING SUCH
+PRODUCT  FEATURE  CONSTITUTES  YOUR  FULL ACCEPTANCE  OF  THE FOLLOWING
+TERMS. YOU MUST NOT PROCEED FURTHER IF YOU ARE NOT WILLING TO  BE BOUND
+BY ALL THE TERMS SET FORTH HEREIN.                                     
+                                                                       
+Use of this product feature requires  an additional license from Cisco,
+together with an additional  payment.  You may use this product feature
+on an evaluation basis, without payment to Cisco, for 60 days. Your use
+of the  product,  including  during the 60 day  evaluation  period,  is
+subject to the Cisco end user license agreement                        
+http://www.cisco.com/en/US/docs/general/warranty/English/EU1KEN_.html  
+If you use the product feature beyond the 60 day evaluation period, you
+must submit the appropriate payment to Cisco for the license. After the
+60 day  evaluation  period,  your  use of the  product  feature will be
+governed  solely by the Cisco  end user license agreement (link above),
+together  with any supplements  relating to such product  feature.  The
+above  applies  even if the evaluation  license  is  not  automatically
+terminated  and you do  not receive any notice of the expiration of the
+evaluation  period.  It is your  responsibility  to  determine when the
+evaluation  period is complete and you are required to make  payment to
+Cisco for your use of the product feature beyond the evaluation period.
+                                                                       
+Your  acceptance  of  this agreement  for the software  features on one
+product  shall be deemed  your  acceptance  with  respect  to all  such
+software  on all Cisco  products  you purchase  which includes the same
+software.  (The foregoing  notwithstanding, you must purchase a license
+for each software  feature you use past the 60 days evaluation  period,
+so  that  if you enable a software  feature on  1000  devices, you must
+purchase 1000 licenses for use past  the 60 day evaluation period.)    
+                                                                       
+Activation  of the  software command line interface will be evidence of
+your acceptance of this agreement.                                     
+                                                                       
+                                                                       
+ACCEPT? [yes/no]: yes
+% use 'write' command to make license boot config take effect on next boot
+%LICENSE-6-EULA_ACCEPTED: EULA for feature securityk9 1.0 has been accepted. UDI=CISCO2911/K9:FTX15247AWG-; StoreIndex=0:Evaluation License Storage
+
+Router(config)#: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = C2900 Next reboot level = securityk9 and License = securityk9
+end
+Router#
+%SYS-5-CONFIG_I: Configured from console by console
+write memory
+Building configuration...
+[OK]
+Router#
+CONSOLE CT-R1
+no
+
+
+Press RETURN to get started!
+
+
+
+Router>enable
+Router#configure terminal
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#license boot module c2900 technology-package securityk9
+PLEASE  READ THE  FOLLOWING TERMS  CAREFULLY. INSTALLING THE LICENSE OR
+LICENSE  KEY  PROVIDED FOR  ANY CISCO  PRODUCT  FEATURE  OR  USING SUCH
+PRODUCT  FEATURE  CONSTITUTES  YOUR  FULL ACCEPTANCE  OF  THE FOLLOWING
+TERMS. YOU MUST NOT PROCEED FURTHER IF YOU ARE NOT WILLING TO  BE BOUND
+BY ALL THE TERMS SET FORTH HEREIN.                                     
+                                                                       
+Use of this product feature requires  an additional license from Cisco,
+together with an additional  payment.  You may use this product feature
+on an evaluation basis, without payment to Cisco, for 60 days. Your use
+of the  product,  including  during the 60 day  evaluation  period,  is
+subject to the Cisco end user license agreement                        
+http://www.cisco.com/en/US/docs/general/warranty/English/EU1KEN_.html  
+If you use the product feature beyond the 60 day evaluation period, you
+must submit the appropriate payment to Cisco for the license. After the
+60 day  evaluation  period,  your  use of the  product  feature will be
+governed  solely by the Cisco  end user license agreement (link above),
+together  with any supplements  relating to such product  feature.  The
+above  applies  even if the evaluation  license  is  not  automatically
+terminated  and you do  not receive any notice of the expiration of the
+evaluation  period.  It is your  responsibility  to  determine when the
+evaluation  period is complete and you are required to make  payment to
+Cisco for your use of the product feature beyond the evaluation period.
+                                                                       
+Your  acceptance  of  this agreement  for the software  features on one
+product  shall be deemed  your  acceptance  with  respect  to all  such
+software  on all Cisco  products  you purchase  which includes the same
+software.  (The foregoing  notwithstanding, you must purchase a license
+for each software  feature you use past the 60 days evaluation  period,
+so  that  if you enable a software  feature on  1000  devices, you must
+purchase 1000 licenses for use past  the 60 day evaluation period.)    
+                                                                       
+Activation  of the  software command line interface will be evidence of
+your acceptance of this agreement.                                     
+                                                                       
+                                                                       
+ACCEPT? [yes/no]: yes
+% use 'write' command to make license boot config take effect on next boot
+%LICENSE-6-EULA_ACCEPTED: EULA for feature securityk9 1.0 has been accepted. UDI=CISCO2911/K9:FTX1524937R-; StoreIndex=0:Evaluation License Storage
+
+Router(config)#: %IOS_LICENSE_IMAGE_APPLICATION-6-LICENSE_LEVEL: Module name = C2900 Next reboot level = securityk9 and License = securityk9
+end
+Router#
+%SYS-5-CONFIG_I: Configured from console by console
+write memory
+Building configuration...
+[OK]
+Router#
+== license check
+--- HQ-R1# show version
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.1(4)M4, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Thurs 5-Jan-12 15:41 by pt_team
+
+ROM: System Bootstrap, Version 15.1(4)M4, RELEASE SOFTWARE (fc1)
+cisco2911 uptime is 9 seconds
+System returned to ROM by power-on
+System image file is "flash0:c2900-universalk9-mz.SPA.151-1.M4.bin"
+Last reload type: Normal Reload
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+Cisco CISCO2911/K9 (revision 1.0) with 491520K/32768K bytes of memory.
+Processor board ID FTX152400KS
+3 Gigabit Ethernet interfaces
+2 Low-speed serial(sync/async) network interface(s)
+DRAM configuration is 64 bits wide with parity disabled.
+255K bytes of non-volatile configuration memory.
+249856K bytes of ATA System CompactFlash 0 (Read/Write)
+
+License Info:
+
+License UDI:
+
+-------------------------------------------------
+Device#   PID                   SN
+-------------------------------------------------
+*0        CISCO2911/K9          FTX15247AWG-
+
+
+Technology Package License Information for Module:'c2900'
+
+----------------------------------------------------------------
+Technology    Technology-package          Technology-package
+              Current       Type          Next reboot
+-----------------------------------------------------------------
+ipbase        ipbasek9      Permanent     ipbasek9
+security      securityk9    Evaluation    securityk9
+uc            disable       None          None
+data          disable       None          None
+
+Configuration register is 0x2102
+
+
+
+
+--- CT-R1# show version
+Cisco IOS Software, C2900 Software (C2900-UNIVERSALK9-M), Version 15.1(4)M4, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2012 by Cisco Systems, Inc.
+Compiled Thurs 5-Jan-12 15:41 by pt_team
+
+ROM: System Bootstrap, Version 15.1(4)M4, RELEASE SOFTWARE (fc1)
+cisco2911 uptime is 9 seconds
+System returned to ROM by power-on
+System image file is "flash0:c2900-universalk9-mz.SPA.151-1.M4.bin"
+Last reload type: Normal Reload
+
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+Cisco CISCO2911/K9 (revision 1.0) with 491520K/32768K bytes of memory.
+Processor board ID FTX152400KS
+3 Gigabit Ethernet interfaces
+2 Low-speed serial(sync/async) network interface(s)
+DRAM configuration is 64 bits wide with parity disabled.
+255K bytes of non-volatile configuration memory.
+249856K bytes of ATA System CompactFlash 0 (Read/Write)
+
+License Info:
+
+License UDI:
+
+-------------------------------------------------
+Device#   PID                   SN
+-------------------------------------------------
+*0        CISCO2911/K9          FTX1524937R-
+
+
+Technology Package License Information for Module:'c2900'
+
+----------------------------------------------------------------
+Technology    Technology-package          Technology-package
+              Current       Type          Next reboot
+-----------------------------------------------------------------
+ipbase        ipbasek9      Permanent     ipbasek9
+security      securityk9    Evaluation    securityk9
+uc            disable       None          None
+data          disable       None          None
+
+Configuration register is 0x2102
+
+
+
+
+== configure ISP
+ISP: 19 lines, 0 flagged
+== configure HQ-R1
+CMD HQ-R1 [0] crypto map CMAP 10 ipsec-isakmp => % NOTE: This new crypto map will remain disabled until a peer
+        and a valid access list have been configured.
+
+
+CMD HQ-R1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HQ-R1: 112 lines, 2 flagged
+== configure HQ-R2
+CMD HQ-R2 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HQ-R2: 95 lines, 1 flagged
+== configure HQ-DSW1
+CMD HQ-DSW1 [0]  channel-group 1 mode active => %EC-5-L3DONTBNDL2: Fa0/23 suspended: LACP currently not enabled on the remote port.
+
+
+CMD HQ-DSW1 [0]  channel-group 1 mode active => %EC-5-L3DONTBNDL2: Fa0/24 suspended: LACP currently not enabled on the remote port.
+
+
+CMD HQ-DSW1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HQ-DSW1: 344 lines, 3 flagged
+== configure HQ-DSW2
+CMD HQ-DSW2 [0]  channel-group 1 mode active => %EC-5-L3DONTBNDL2: Fa0/23 suspended: LACP currently not enabled on the remote port.
+
+
+CMD HQ-DSW2 [0]  channel-group 1 mode active => %EC-5-L3DONTBNDL2: Fa0/24 suspended: LACP currently not enabled on the remote port.
+
+
+CMD HQ-DSW2 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HQ-DSW2: 340 lines, 3 flagged
+== configure HCM-R1
+CMD HCM-R1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HCM-R1: 68 lines, 1 flagged
+== configure HCM-DSW1
+CMD HCM-DSW1 [0]  channel-group 1 mode desirable => %EC-5-L3DONTBNDL2: Fa0/21 suspended: PAGP currently not enabled on the remote port.
+
+
+CMD HCM-DSW1 [0]  channel-group 1 mode desirable => %EC-5-L3DONTBNDL2: Fa0/22 suspended: PAGP currently not enabled on the remote port.
+
+
+CMD HCM-DSW1 [0]  channel-group 2 mode desirable => %EC-5-L3DONTBNDL2: Fa0/19 suspended: PAGP currently not enabled on the remote port.
+
+
+CMD HCM-DSW1 [0]  channel-group 2 mode desirable => %EC-5-L3DONTBNDL2: Fa0/20 suspended: PAGP currently not enabled on the remote port.
+
+
+CMD HCM-DSW1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+HCM-DSW1: 222 lines, 5 flagged
+== configure DN-R1
+CMD DN-R1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+DN-R1: 96 lines, 1 flagged
+== configure HP-R1
+HP-R1: 71 lines, 0 flagged
+== configure CT-R1
+CMD CT-R1 [0] crypto map CMAP 10 ipsec-isakmp => % NOTE: This new crypto map will remain disabled until a peer
+        and a valid access list have been configured.
+
+
+CMD CT-R1 [0]  auto-cost reference-bandwidth 1000 => % OSPF: Reference bandwidth is changed.
+        Please ensure reference bandwidth is consistent across all routers.
+
+
+CT-R1: 118 lines, 2 flagged
+== configure HQ-ASW1
+HQ-ASW1: 124 lines, 0 flagged
+== configure HQ-ASW2
+HQ-ASW2: 115 lines, 0 flagged
+== configure HQ-SSW1
+HQ-SSW1: 91 lines, 0 flagged
+== configure HCM-ASW1
+HCM-ASW1: 94 lines, 0 flagged
+== configure HCM-ASW2
+HCM-ASW2: 94 lines, 0 flagged
+== configure DN-SW1
+DN-SW1: 100 lines, 0 flagged
+== configure DN-SW2
+DN-SW2: 89 lines, 0 flagged
+== configure HP-SW1
+HP-SW1: 85 lines, 0 flagged
+== configure CT-SW1
+CT-SW1: 85 lines, 0 flagged
+== bounce L3 EtherChannels
+== check L3 EtherChannels
+--- HQ-DSW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           LACP   Fa0/23(s) Fa0/24(s) 
+
+
+REJOIN HQ-DSW1 FastEthernet0/23 0 
+0 %EC-5-L3DONTBNDL2: Fa0/23 suspended: LACP currently not enabled on the remote port.
+
+
+REJOIN HQ-DSW1 FastEthernet0/24 0 
+0 %EC-5-L3DONTBNDL2: Fa0/24 suspended: LACP currently not enabled on the remote port.
+
+
+--- HQ-DSW2# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           LACP   Fa0/23(s) Fa0/24(s) 
+
+
+REJOIN HQ-DSW2 FastEthernet0/23 0 
+0 %EC-5-L3DONTBNDL2: Fa0/23 suspended: LACP currently not enabled on the remote port.
+
+
+REJOIN HQ-DSW2 FastEthernet0/24 0 
+0 %EC-5-L3DONTBNDL2: Fa0/24 suspended: LACP currently not enabled on the remote port.
+
+
+--- HCM-DSW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           PAgP   Fa0/21(s) Fa0/22(s) 
+2      Po2(SD)           PAgP   Fa0/19(s) Fa0/20(s) 
+
+
+REJOIN HCM-DSW1 FastEthernet0/21 0 
+0 %EC-5-L3DONTBNDL2: Fa0/21 suspended: PAGP currently not enabled on the remote port.
+
+
+REJOIN HCM-DSW1 FastEthernet0/22 0 
+0 %EC-5-L3DONTBNDL2: Fa0/22 suspended: PAGP currently not enabled on the remote port.
+
+
+--- HCM-DSW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           PAgP   Fa0/21(I) Fa0/22(I) 
+2      Po2(SD)           PAgP   Fa0/19(s) Fa0/20(s) 
+
+
+REJOIN HCM-DSW1 FastEthernet0/19 0 
+0 %EC-5-L3DONTBNDL2: Fa0/19 suspended: PAGP currently not enabled on the remote port.
+
+
+REJOIN HCM-DSW1 FastEthernet0/20 0 
+0 %EC-5-L3DONTBNDL2: Fa0/20 suspended: PAGP currently not enabled on the remote port.
+
+
+== hosts, wait for STP/OSPF
+== renew DHCP
+== host addresses
+HOST SRV1 10.1.90.10
+HOST PC-ADMIN 10.1.10.131
+HOST PC-HR 10.1.20.131
+HOST PC-FIN 10.1.30.131
+HOST PC-IT 10.1.40.21
+HOST PC-SALES 10.1.50.131
+HOST PC-MKT 10.1.60.131
+HOST PC-GUEST 10.1.70.21
+HOST HCM-PC1 10.2.20.21
+HOST HCM-PC2 10.2.60.21
+HOST DN-PC1 10.3.40.21
+HOST DN-PC2 10.3.50.21
+HOST HP-PC1 10.4.50.21
+HOST CT-PC1 10.5.50.21
+HOST CT-GUEST 10.5.70.21
+HOST INET-SRV 8.8.8.8
+== listen
+== ping
+== ping results
+TEST PASS PC-HR -> SRV1 (10.1.90.10) expect reach, received 3
+TEST PASS PC-SALES -> 8.8.8.8 (8.8.8.8) expect reach, received 2
+TEST PASS PC-IT -> PC-FIN (10.1.30.131) expect reach, received 4
+TEST PASS DN-PC1 -> PC-FIN (10.1.30.131) expect reach, received 4
+TEST PASS PC-FIN -> SRV1 (10.1.90.10) expect reach, received 3
+TEST PASS PC-GUEST -> SRV1 (10.1.90.10) expect blocked, received 0
+TEST PASS HCM-PC2 -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS HP-PC1 -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS CT-PC1 -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS CT-GUEST -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS DN-PC2 -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS HCM-PC1 -> CT-PC1 (10.5.50.21) expect reach, received 4
+== ping
+== ping results
+TEST PASS PC-HR -> HCM-PC1 (10.2.20.21) expect reach, received 4
+TEST PASS PC-SALES -> PC-FIN (10.1.30.131) expect blocked, received 0
+TEST PASS PC-GUEST -> 8.8.8.8 (8.8.8.8) expect reach, received 3
+TEST PASS HP-PC1 -> HCM-PC2 (10.2.60.21) expect reach, received 4
+TEST PASS CT-GUEST -> SRV1 (10.1.90.10) expect blocked, received 0
+== ping
+== ping results
+TEST PASS PC-HR -> DN-PC1 (10.3.40.21) expect reach, received 4
+== ping
+== ping results
+TEST PASS PC-HR -> HP-PC1 (10.4.50.21) expect reach, received 4
+== ping
+== ping results
+TEST PASS PC-HR -> CT-PC1 (10.5.50.21) expect reach, received 4
+== app PC-IT: ssh -l admin 10.255.255.1
+== app result
+APP PASS PC-IT ssh -l admin 10.255.255.1 expect 'Password' got: ssh -l admin 10.255.255.1
+
+Password: 
+== app PC-SALES: ssh -l admin 10.255.255.1
+== app result
+APP PASS PC-SALES ssh -l admin 10.255.255.1 expect 'refused' got: ssh -l admin 10.255.255.1
+
+% Connection refused by remote host
+C:\>
+== app INET-SRV: telnet 203.0.113.2 80
+== app result
+APP PASS INET-SRV telnet 203.0.113.2 80 expect 'Open' got: telnet 203.0.113.2 80
+Trying 203.0.113.2 ...Open
+== app INET-SRV: ssh -l admin 203.0.113.2
+== app result
+APP FAIL INET-SRV ssh -l admin 203.0.113.2 expect 'timed out' got: 
+
+[Connection to 203.0.113.2 closed by foreign host]
+C:\>
+== show HQ-DSW1
+--- HQ-DSW1# show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+10   ADMIN                            active    
+20   HR                               active    
+30   FINANCE                          active    
+40   IT                               active    
+50   SALES                            active    
+60   MARKETING                        active    
+70   GUEST                            active    
+80   VOICE                            active    
+90   SERVERS                          active    
+99   MGMT                             active    
+999  PARKING                          active    Fa0/4, Fa0/5, Fa0/6, Fa0/7
+                                                Fa0/8, Fa0/9, Fa0/10, Fa0/11
+                                                Fa0/12, Fa0/13, Fa0/14, Fa0/15
+                                                Fa0/16, Fa0/17, Fa0/18, Fa0/19
+                                                Fa0/20, Fa0/21, Fa0/22
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+
+
+== show HQ-DSW1
+--- HQ-DSW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+Fa0/1       on           802.1q         trunking      999
+Fa0/2       on           802.1q         trunking      999
+Fa0/3       on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,50,60,70,80,90,99,999
+Fa0/1       10,20,30,40,50,60,70,80,90,99,999
+Fa0/2       10,20,30,40,50,60,70,80,90,99,999
+Fa0/3       10,20,30,40,50,60,70,80,90,99,999
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,50,60,70,80,90,99,999
+Fa0/1       10,20,30,40,50,60,70,80,90,99,999
+Fa0/2       10,20,30,40,50,60,70,80,90,99,999
+Fa0/3       10,20,30,40,50,60,70,80,90,99,999
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,50,60,70,80,90,99,999
+Fa0/1       10,20,30,40,999
+Fa0/2       10,20,30,40,50,60,70,80,90,99,999
+Fa0/3       10,20,30,40,50,60,70,80,90,99,999
+
+
+
+== show HQ-DSW1
+--- HQ-DSW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P) 
+
+
+== show HQ-DSW1
+--- HQ-DSW1# show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   110 P Active   local           10.1.10.3       10.1.10.1      
+Vl20        20   110 P Active   local           10.1.20.3       10.1.20.1      
+Vl30        30   110 P Active   local           10.1.30.3       10.1.30.1      
+Vl40        40   110 P Active   local           10.1.40.3       10.1.40.1      
+Vl50        50   100 P Standby  10.1.50.3       local           10.1.50.1      
+Vl60        60   100 P Standby  10.1.60.3       local           10.1.60.1      
+Vl70        70   100 P Standby  10.1.70.3       local           10.1.70.1      
+Vl80        80   100 P Standby  10.1.80.3       local           10.1.80.1      
+Vl90        90   100 P Standby  10.1.90.3       local           10.1.90.1      
+Vl99        99   100 P Standby  10.1.99.3       local           10.1.99.1      
+
+
+== show HQ-DSW1
+--- HQ-DSW1# show spanning-tree vlan 10
+VLAN0010
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    24586
+             Address     000A.F31A.8685
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    24586  (priority 24576 sys-id-ext 10)
+             Address     000A.F31A.8685
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Po1              Desg FWD 12        128.27   P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+
+
+
+== show HQ-DSW1
+--- HQ-DSW1# show ip route
+Codes: C - connected, S - static, I - IGRP, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.1.255.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 32 subnets, 4 masks
+C       10.1.10.0/24 is directly connected, Vlan10
+C       10.1.20.0/24 is directly connected, Vlan20
+C       10.1.30.0/24 is directly connected, Vlan30
+C       10.1.40.0/24 is directly connected, Vlan40
+C       10.1.50.0/24 is directly connected, Vlan50
+C       10.1.60.0/24 is directly connected, Vlan60
+C       10.1.70.0/24 is directly connected, Vlan70
+C       10.1.80.0/24 is directly connected, Vlan80
+C       10.1.90.0/24 is directly connected, Vlan90
+C       10.1.99.0/24 is directly connected, Vlan99
+C       10.1.255.0/30 is directly connected, GigabitEthernet0/1
+O       10.1.255.4/30 [110/2] via 10.1.255.1, 00:50:24, GigabitEthernet0/1
+C       10.1.255.8/30 is directly connected, GigabitEthernet0/2
+O       10.1.255.12/30 [110/2] via 10.1.255.9, 00:50:24, GigabitEthernet0/2
+O IA    10.2.0.0/16 [110/649] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+                    [110/649] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O IA    10.3.0.0/16 [110/658] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O E2    10.4.50.0/24 [110/100] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O E2    10.4.60.0/24 [110/100] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O E2    10.4.99.0/24 [110/100] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O IA    10.5.0.0/16 [110/10011] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O       10.255.0.0/30 [110/648] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O       10.255.0.4/30 [110/648] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O       10.255.0.8/30 [110/648] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O       10.255.0.12/30 [110/649] via 10.1.255.1, 00:50:24, GigabitEthernet0/1
+                       [110/649] via 10.1.255.9, 00:50:24, GigabitEthernet0/2
+O E2    10.255.0.16/30 [110/100] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O IA    10.255.0.20/30 [110/10001] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O       10.255.255.1/32 [110/1] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O       10.255.255.2/32 [110/1] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O       10.255.255.3/32 [110/648] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+                        [110/648] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O       10.255.255.4/32 [110/648] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O E2    10.255.255.5/32 [110/100] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+O IA    10.255.255.6/32 [110/10001] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+O*E2 0.0.0.0/0 [110/1] via 10.1.255.1, 00:50:35, GigabitEthernet0/1
+               [110/1] via 10.1.255.9, 00:50:35, GigabitEthernet0/2
+
+
+
+== show HQ-DSW2
+--- HQ-DSW2# show standby brief
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   100 P Standby  10.1.10.2       local           10.1.10.1      
+Vl20        20   100 P Standby  10.1.20.2       local           10.1.20.1      
+Vl30        30   100 P Standby  10.1.30.2       local           10.1.30.1      
+Vl40        40   100 P Standby  10.1.40.2       local           10.1.40.1      
+Vl50        50   110 P Active   local           10.1.50.2       10.1.50.1      
+Vl60        60   110 P Active   local           10.1.60.2       10.1.60.1      
+Vl70        70   110 P Active   local           10.1.70.2       10.1.70.1      
+Vl80        80   110 P Active   local           10.1.80.2       10.1.80.1      
+Vl90        90   110 P Active   local           10.1.90.2       10.1.90.1      
+Vl99        99   110 P Active   local           10.1.99.2       10.1.99.1      
+
+
+== show HQ-DSW2
+--- HQ-DSW2# show spanning-tree vlan 50
+VLAN0050
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    24626
+             Address     00D0.FFE1.61C7
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    24626  (priority 24576 sys-id-ext 50)
+             Address     00D0.FFE1.61C7
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/1            Desg FWD 19        128.1    P2p
+Po1              Desg FWD 12        128.27   P2p
+
+
+
+== show HCM-DSW1
+--- HCM-DSW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           PAgP   Fa0/21(P) Fa0/22(P) 
+2      Po2(SU)           PAgP   Fa0/19(P) Fa0/20(P) 
+
+
+== show DN-SW1
+--- DN-SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/23(P) Fa0/24(P) 
+
+
+== show HQ-ASW1
+--- HQ-ASW1# show port-security
+Secure Port MaxSecureAddr CurrentAddr SecurityViolation Security Action
+               (Count)       (Count)        (Count)
+--------------------------------------------------------------------
+        Fa0/1        2          1                 0         Restrict
+        Fa0/2        2          0                 0         Restrict
+        Fa0/3        2          0                 0         Restrict
+        Fa0/4        2          0                 0         Restrict
+        Fa0/5        2          1                 0         Restrict
+        Fa0/6        2          0                 0         Restrict
+        Fa0/7        2          0                 0         Restrict
+        Fa0/8        2          0                 0         Restrict
+        Fa0/9        2          1                 0         Restrict
+       Fa0/10        2          0                 0         Restrict
+       Fa0/11        2          0                 0         Restrict
+       Fa0/12        2          0                 0         Restrict
+       Fa0/13        2          1                 0         Restrict
+       Fa0/14        2          0                 0         Restrict
+       Fa0/15        2          0                 0         Restrict
+       Fa0/16        2          0                 0         Restrict
+----------------------------------------------------------------------
+
+
+== show HQ-R1
+--- HQ-R1# show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.255.12     1   FULL/DR         00:00:35    10.1.255.6      GigabitEthernet0/1
+10.255.255.3      0   FULL/  -        00:00:31    10.255.0.2      Serial0/0/0
+10.255.255.11     1   FULL/DR         00:00:34    10.1.255.2      GigabitEthernet0/0
+10.255.255.4      0   FULL/  -        00:00:35    10.255.0.10     Serial0/0/1
+10.255.255.6      0   FULL/  -        00:00:35    10.255.0.22     Tunnel0
+
+
+== show HQ-R1
+--- HQ-R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 39 subnets, 4 masks
+O       10.1.10.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.20.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.30.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.40.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.50.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.60.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.70.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.80.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.90.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O       10.1.99.0/24 [110/11] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+                     [110/11] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+C       10.1.255.0/30 is directly connected, GigabitEthernet0/0
+L       10.1.255.1/32 is directly connected, GigabitEthernet0/0
+C       10.1.255.4/30 is directly connected, GigabitEthernet0/1
+L       10.1.255.5/32 is directly connected, GigabitEthernet0/1
+O       10.1.255.8/30 [110/2] via 10.1.255.2, 00:50:58, GigabitEthernet0/0
+O       10.1.255.12/30 [110/2] via 10.1.255.6, 00:50:58, GigabitEthernet0/1
+O IA    10.2.0.0/16 [110/648] via 10.255.0.2, 00:51:18, Serial0/0/0
+O IA    10.3.0.0/16 [110/657] via 10.255.0.10, 00:51:28, Serial0/0/1
+O E2    10.4.50.0/24 [110/100] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                     [110/100] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+O E2    10.4.60.0/24 [110/100] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                     [110/100] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+O E2    10.4.99.0/24 [110/100] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                     [110/100] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+O       10.5.50.0/24 [110/10010] via 10.255.0.22, 00:51:15, Tunnel0
+O       10.5.70.0/24 [110/10010] via 10.255.0.22, 00:51:15, Tunnel0
+O       10.5.99.0/24 [110/10010] via 10.255.0.22, 00:51:15, Tunnel0
+C       10.255.0.0/30 is directly connected, Serial0/0/0
+L       10.255.0.1/32 is directly connected, Serial0/0/0
+O       10.255.0.4/30 [110/649] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                      [110/649] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+C       10.255.0.8/30 is directly connected, Serial0/0/1
+L       10.255.0.9/32 is directly connected, Serial0/0/1
+O       10.255.0.12/30 [110/648] via 10.255.0.2, 00:50:58, Serial0/0/0
+                       [110/648] via 10.255.0.10, 00:50:58, Serial0/0/1
+O E2    10.255.0.16/30 [110/100] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                       [110/100] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+C       10.255.0.20/30 is directly connected, Tunnel0
+L       10.255.0.21/32 is directly connected, Tunnel0
+C       10.255.255.1/32 is directly connected, Loopback0
+O       10.255.255.2/32 [110/2] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                        [110/2] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+O       10.255.255.3/32 [110/647] via 10.255.0.2, 00:51:28, Serial0/0/0
+O       10.255.255.4/32 [110/647] via 10.255.0.10, 00:51:28, Serial0/0/1
+O E2    10.255.255.5/32 [110/100] via 10.1.255.2, 00:50:48, GigabitEthernet0/0
+                        [110/100] via 10.1.255.6, 00:50:48, GigabitEthernet0/1
+O       10.255.255.6/32 [110/10000] via 10.255.0.22, 00:51:15, Tunnel0
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/2
+L       203.0.113.2/32 is directly connected, GigabitEthernet0/2
+S*   0.0.0.0/0 [1/0] via 203.0.113.1
+
+
+
+== show HQ-R1
+--- HQ-R1# show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+tcp 203.0.113.2:443    10.1.90.10:443     ---                ---
+tcp 203.0.113.2:80     10.1.90.10:80      ---                ---
+tcp 203.0.113.2:80     10.1.90.10:80      8.8.8.8:1025       8.8.8.8:1025
+
+
+
+== show HQ-R1
+--- HQ-R1# show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id slot status
+198.51.100.2    203.0.113.2     QM_IDLE           1015    0 ACTIVE
+
+
+IPv6 Crypto ISAKMP SA
+
+
+
+
+== show HQ-R1
+--- HQ-R1# show crypto ipsec sa
+
+interface: GigabitEthernet0/2
+    Crypto map tag: CMAP, local addr 203.0.113.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (203.0.113.2/255.255.255.255/47/0)
+   remote  ident (addr/mask/prot/port): (198.51.100.2/255.255.255.255/47/0)
+   current_peer 198.51.100.2 port 500
+    PERMIT, flags={origin_is_acl,}
+   #pkts encaps: 103, #pkts encrypt: 103, #pkts digest: 0
+   #pkts decaps: 81, #pkts decrypt: 81, #pkts verify: 0
+   #pkts compressed: 0, #pkts decompressed: 0
+   #pkts not compressed: 0, #pkts compr. failed: 0
+   #pkts not decompressed: 0, #pkts decompress failed: 0
+   #send errors 0, #recv errors 0
+
+     local crypto endpt.: 203.0.113.2, remote crypto endpt.:198.51.100.2
+     path mtu 1500, ip mtu 1500, ip mtu idb GigabitEthernet0/2
+     current outbound spi: 0xE19E7C87(3785260167)
+
+     inbound esp sas:
+      spi: 0x5F47202B(1598496811)
+        transform: esp-aes 256 esp-sha-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 2001, flow_id: FPGA:1, crypto map: CMAP
+        sa timing: remaining key lifetime (k/sec): (4525504/3304)
+        IV size: 16 bytes
+        replay detection support: N
+        Status: ACTIVE
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0xE19E7C87(3785260167)
+        transform: esp-aes 256 esp-sha-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 2002, flow_id: FPGA:1, crypto map: CMAP
+        sa timing: remaining key lifetime (k/sec): (4525504/3304)
+        IV size: 16 bytes
+        replay detection support: N
+        Status: ACTIVE
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+
+
+== show HQ-R2
+--- HQ-R2# show ip eigrp neighbors
+IP-EIGRP neighbors for process 100
+H   Address         Interface      Hold Uptime    SRTT   RTO   Q   Seq
+                                   (sec)          (ms)        Cnt  Num
+0   10.255.0.18     Se0/0/1        14   353141:44:5240     1000  0   81
+
+
+
+== show HQ-R2
+--- HQ-R2# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.1.255.10 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 36 subnets, 4 masks
+O       10.1.10.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.20.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.30.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.40.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.50.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.60.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.70.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.80.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.90.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.99.0/24 [110/11] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                     [110/11] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.1.255.0/30 [110/2] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+O       10.1.255.4/30 [110/2] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+C       10.1.255.8/30 is directly connected, GigabitEthernet0/0
+L       10.1.255.9/32 is directly connected, GigabitEthernet0/0
+C       10.1.255.12/30 is directly connected, GigabitEthernet0/1
+L       10.1.255.13/32 is directly connected, GigabitEthernet0/1
+O IA    10.2.0.0/16 [110/648] via 10.255.0.6, 00:50:56, Serial0/0/0
+O IA    10.3.0.0/16 [110/658] via 10.255.0.6, 00:50:30, Serial0/0/0
+D       10.4.50.0/24 [90/2172416] via 10.255.0.18, 00:51:11, Serial0/0/1
+D       10.4.60.0/24 [90/2172416] via 10.255.0.18, 00:51:11, Serial0/0/1
+D       10.4.99.0/24 [90/2172416] via 10.255.0.18, 00:51:11, Serial0/0/1
+O IA    10.5.0.0/16 [110/10012] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                    [110/10012] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.255.0.0/30 [110/649] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                      [110/649] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+C       10.255.0.4/30 is directly connected, Serial0/0/0
+L       10.255.0.5/32 is directly connected, Serial0/0/0
+O       10.255.0.8/30 [110/649] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                      [110/649] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.255.0.12/30 [110/648] via 10.255.0.6, 00:50:30, Serial0/0/0
+C       10.255.0.16/30 is directly connected, Serial0/0/1
+L       10.255.0.17/32 is directly connected, Serial0/0/1
+O IA    10.255.0.20/30 [110/10002] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                       [110/10002] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+O       10.255.255.1/32 [110/2] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                        [110/2] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+C       10.255.255.2/32 is directly connected, Loopback0
+O       10.255.255.3/32 [110/647] via 10.255.0.6, 00:50:56, Serial0/0/0
+O       10.255.255.4/32 [110/648] via 10.255.0.6, 00:50:30, Serial0/0/0
+D       10.255.255.5/32 [90/2297856] via 10.255.0.18, 00:51:11, Serial0/0/1
+O IA    10.255.255.6/32 [110/10002] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+                        [110/10002] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.4/30 is directly connected, GigabitEthernet0/2
+L       203.0.113.6/32 is directly connected, GigabitEthernet0/2
+O*E2 0.0.0.0/0 [110/1] via 10.1.255.10, 00:50:30, GigabitEthernet0/0
+               [110/1] via 10.1.255.14, 00:50:30, GigabitEthernet0/1
+
+
+
+== show HP-R1
+--- HP-R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.255.0.17 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 36 subnets, 4 masks
+D EX    10.1.10.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.20.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.30.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.40.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.50.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.60.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.70.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.80.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.90.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.99.0/24 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.255.0/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.255.4/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.1.255.8/30 [170/2681856] via 10.255.0.17, 00:51:10, Serial0/0/0
+D EX    10.1.255.12/30 [170/2681856] via 10.255.0.17, 00:51:10, Serial0/0/0
+D EX    10.2.0.0/16 [170/2681856] via 10.255.0.17, 00:50:56, Serial0/0/0
+D EX    10.3.0.0/16 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+C       10.4.50.0/24 is directly connected, GigabitEthernet0/0.50
+L       10.4.50.1/32 is directly connected, GigabitEthernet0/0.50
+C       10.4.60.0/24 is directly connected, GigabitEthernet0/0.60
+L       10.4.60.1/32 is directly connected, GigabitEthernet0/0.60
+C       10.4.99.0/24 is directly connected, GigabitEthernet0/0.99
+L       10.4.99.1/32 is directly connected, GigabitEthernet0/0.99
+D EX    10.5.0.0/16 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.255.0.0/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.255.0.4/30 [170/2681856] via 10.255.0.17, 00:51:10, Serial0/0/0
+D EX    10.255.0.8/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.255.0.12/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+C       10.255.0.16/30 is directly connected, Serial0/0/0
+L       10.255.0.18/32 is directly connected, Serial0/0/0
+D EX    10.255.0.20/30 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.255.255.1/32 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D EX    10.255.255.2/32 [170/2681856] via 10.255.0.17, 00:51:10, Serial0/0/0
+D EX    10.255.255.3/32 [170/2681856] via 10.255.0.17, 00:50:56, Serial0/0/0
+D EX    10.255.255.4/32 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+C       10.255.255.5/32 is directly connected, Loopback0
+D EX    10.255.255.6/32 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+D*EX 0.0.0.0/0 [170/2681856] via 10.255.0.17, 00:50:30, Serial0/0/0
+
+
+
+== show HCM-R1
+--- HCM-R1# show ip ospf neighbor
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.255.1      0   FULL/  -        00:00:34    10.255.0.1      Serial0/0/0
+10.255.255.2      0   FULL/  -        00:00:34    10.255.0.5      Serial0/0/1
+10.255.255.4      1   FULL/DR         00:00:35    10.255.0.14     GigabitEthernet0/2
+10.255.255.13     1   FULL/DR         00:00:34    10.2.255.2      GigabitEthernet0/0
+
+
+== show HCM-R1
+--- HCM-R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.255.0.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 42 subnets, 4 masks
+O       10.1.10.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.20.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.30.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.40.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.50.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.60.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.70.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.80.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.90.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.99.0/24 [110/658] via 10.255.0.1, 00:50:26, Serial0/0/0
+                     [110/658] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.255.0/30 [110/648] via 10.255.0.1, 00:50:26, Serial0/0/0
+O       10.1.255.4/30 [110/648] via 10.255.0.1, 00:50:26, Serial0/0/0
+O       10.1.255.8/30 [110/648] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.1.255.12/30 [110/648] via 10.255.0.5, 00:50:26, Serial0/0/1
+O       10.2.0.0/16 is a summary, 00:00:00, Null0
+O       10.2.20.0/24 [110/11] via 10.2.255.2, 00:50:32, GigabitEthernet0/0
+O       10.2.50.0/24 [110/11] via 10.2.255.2, 00:50:32, GigabitEthernet0/0
+O       10.2.60.0/24 [110/11] via 10.2.255.2, 00:50:32, GigabitEthernet0/0
+O       10.2.70.0/24 [110/11] via 10.2.255.2, 00:50:32, GigabitEthernet0/0
+O       10.2.99.0/24 [110/11] via 10.2.255.2, 00:50:32, GigabitEthernet0/0
+C       10.2.255.0/30 is directly connected, GigabitEthernet0/0
+L       10.2.255.1/32 is directly connected, GigabitEthernet0/0
+O IA    10.3.0.0/16 [110/11] via 10.255.0.14, 00:50:26, GigabitEthernet0/2
+O E2    10.4.50.0/24 [110/100] via 10.255.0.5, 00:51:06, Serial0/0/1
+O E2    10.4.60.0/24 [110/100] via 10.255.0.5, 00:51:06, Serial0/0/1
+O E2    10.4.99.0/24 [110/100] via 10.255.0.5, 00:51:06, Serial0/0/1
+O IA    10.5.0.0/16 [110/10657] via 10.255.0.1, 00:50:46, Serial0/0/0
+C       10.255.0.0/30 is directly connected, Serial0/0/0
+L       10.255.0.2/32 is directly connected, Serial0/0/0
+C       10.255.0.4/30 is directly connected, Serial0/0/1
+L       10.255.0.6/32 is directly connected, Serial0/0/1
+O       10.255.0.8/30 [110/648] via 10.255.0.14, 00:50:26, GigabitEthernet0/2
+C       10.255.0.12/30 is directly connected, GigabitEthernet0/2
+L       10.255.0.13/32 is directly connected, GigabitEthernet0/2
+O E2    10.255.0.16/30 [110/100] via 10.255.0.5, 00:51:06, Serial0/0/1
+O IA    10.255.0.20/30 [110/10647] via 10.255.0.1, 00:50:56, Serial0/0/0
+O       10.255.255.1/32 [110/647] via 10.255.0.1, 00:51:06, Serial0/0/0
+O       10.255.255.2/32 [110/647] via 10.255.0.5, 00:51:06, Serial0/0/1
+C       10.255.255.3/32 is directly connected, Loopback0
+O       10.255.255.4/32 [110/1] via 10.255.0.14, 00:50:26, GigabitEthernet0/2
+O E2    10.255.255.5/32 [110/100] via 10.255.0.5, 00:51:06, Serial0/0/1
+O IA    10.255.255.6/32 [110/10647] via 10.255.0.1, 00:50:46, Serial0/0/0
+O*E2 0.0.0.0/0 [110/1] via 10.255.0.1, 00:51:06, Serial0/0/0
+               [110/1] via 10.255.0.5, 00:51:06, Serial0/0/1
+
+
+
+== show CT-R1
+--- CT-R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 198.51.100.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 38 subnets, 4 masks
+O IA    10.1.10.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.20.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.30.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.40.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.50.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.60.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.70.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.80.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.90.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.99.0/24 [110/10011] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.255.0/30 [110/10001] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.1.255.4/30 [110/10001] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.1.255.8/30 [110/10002] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.1.255.12/30 [110/10002] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.2.0.0/16 [110/10648] via 10.255.0.21, 00:51:08, Tunnel0
+O IA    10.3.0.0/16 [110/10657] via 10.255.0.21, 00:51:18, Tunnel0
+O E2    10.4.50.0/24 [110/100] via 10.255.0.21, 00:51:18, Tunnel0
+O E2    10.4.60.0/24 [110/100] via 10.255.0.21, 00:51:18, Tunnel0
+O E2    10.4.99.0/24 [110/100] via 10.255.0.21, 00:51:18, Tunnel0
+C       10.5.50.0/24 is directly connected, GigabitEthernet0/0.50
+L       10.5.50.1/32 is directly connected, GigabitEthernet0/0.50
+C       10.5.70.0/24 is directly connected, GigabitEthernet0/0.70
+L       10.5.70.1/32 is directly connected, GigabitEthernet0/0.70
+C       10.5.99.0/24 is directly connected, GigabitEthernet0/0.99
+L       10.5.99.1/32 is directly connected, GigabitEthernet0/0.99
+O IA    10.255.0.0/30 [110/10647] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.255.0.4/30 [110/10649] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.255.0.8/30 [110/10647] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.255.0.12/30 [110/10648] via 10.255.0.21, 00:51:18, Tunnel0
+O E2    10.255.0.16/30 [110/100] via 10.255.0.21, 00:51:18, Tunnel0
+C       10.255.0.20/30 is directly connected, Tunnel0
+L       10.255.0.22/32 is directly connected, Tunnel0
+O IA    10.255.255.1/32 [110/10000] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.255.255.2/32 [110/10002] via 10.255.0.21, 00:50:52, Tunnel0
+O IA    10.255.255.3/32 [110/10647] via 10.255.0.21, 00:51:18, Tunnel0
+O IA    10.255.255.4/32 [110/10647] via 10.255.0.21, 00:51:18, Tunnel0
+O E2    10.255.255.5/32 [110/100] via 10.255.0.21, 00:51:18, Tunnel0
+C       10.255.255.6/32 is directly connected, Loopback0
+     198.51.100.0/24 is variably subnetted, 2 subnets, 2 masks
+C       198.51.100.0/30 is directly connected, Serial0/0/0
+L       198.51.100.2/32 is directly connected, Serial0/0/0
+S*   0.0.0.0/0 [1/0] via 198.51.100.1
+
+
+
+== show CT-R1
+--- CT-R1# show crypto ipsec sa
+
+interface: Serial0/0/0
+    Crypto map tag: CMAP, local addr 198.51.100.2
+
+   protected vrf: (none)
+   local  ident (addr/mask/prot/port): (198.51.100.2/255.255.255.255/47/0)
+   remote  ident (addr/mask/prot/port): (203.0.113.2/255.255.255.255/47/0)
+   current_peer 203.0.113.2 port 500
+    PERMIT, flags={origin_is_acl,}
+   #pkts encaps: 81, #pkts encrypt: 81, #pkts digest: 0
+   #pkts decaps: 103, #pkts decrypt: 103, #pkts verify: 0
+   #pkts compressed: 0, #pkts decompressed: 0
+   #pkts not compressed: 0, #pkts compr. failed: 0
+   #pkts not decompressed: 0, #pkts decompress failed: 0
+   #send errors 1, #recv errors 0
+
+     local crypto endpt.: 198.51.100.2, remote crypto endpt.:203.0.113.2
+     path mtu 1500, ip mtu 1500, ip mtu idb Serial0/0/0
+     current outbound spi: 0x5F47202B(1598496811)
+
+     inbound esp sas:
+      spi: 0xE19E7C87(3785260167)
+        transform: esp-aes 256 esp-sha-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 2001, flow_id: FPGA:1, crypto map: CMAP
+        sa timing: remaining key lifetime (k/sec): (4525504/3303)
+        IV size: 16 bytes
+        replay detection support: N
+        Status: ACTIVE
+
+     inbound ah sas:
+
+     inbound pcp sas:
+
+     outbound esp sas:
+      spi: 0x5F47202B(1598496811)
+        transform: esp-aes 256 esp-sha-hmac ,
+        in use settings ={Tunnel, }
+        conn id: 2002, flow_id: FPGA:1, crypto map: CMAP
+        sa timing: remaining key lifetime (k/sec): (4525504/3303)
+        IV size: 16 bytes
+        replay detection support: N
+        Status: ACTIVE
+
+     outbound ah sas:
+
+     outbound pcp sas:
+
+
+
+== save configs
+== save pkt
+== FAILOVER HQ-DSW1 down
+== failover ping
+== failover ping results
+TEST PASS PC-HR -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS PC-FIN -> SRV1 (10.1.90.10) expect reach, received 4
+TEST PASS HCM-PC1 -> SRV1 (10.1.90.10) expect reach, received 4
+== FAILOVER HQ-DSW1 and HQ-R1 down
+== failover ping
+== failover ping results
+TEST PASS PC-HR -> 8.8.8.8 (8.8.8.8) expect reach, received 4
+TEST PASS HCM-PC1 -> SRV1 (10.1.90.10) expect reach, received 4
+TEST PASS DN-PC1 -> SRV1 (10.1.90.10) expect reach, received 4
+== DONE

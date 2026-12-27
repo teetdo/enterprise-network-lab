@@ -64,8 +64,14 @@ def ospf_area(dev, ip):
 
 
 def ospf_state(dev, name, ip):
+    """(area, có lập neighbor không) của một cổng."""
     block = dev["blocks"].get("router ospf 1", [])
-    return ospf_area(dev, ip), f"no passive-interface {name}" in block
+    area = ospf_area(dev, ip)
+    if "passive-interface default" in block:
+        active = f"no passive-interface {name}" in block
+    else:
+        active = f"passive-interface {name}" not in block
+    return area, area is not None and active
 
 
 dev = {p.stem: parse(p) for p in sorted((ROOT / "configs").glob("*.cfg"))}
